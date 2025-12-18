@@ -2,19 +2,44 @@
 // Implement your Notification, EmailNotification, and PushNotification classes below
 
 class Notification {
+    constructor(recipient, message) {
+        this.recipient = recipient;
+        this.message = message;
+        this.timestamp = new Date();
+    }
 
+    send() {
+        return `Sending notification to ${this.recipient}: ${this.message}`
+    }
+
+    getFormattedTimestamp() {
+        return `${(this.timestamp.getUTCMonth()+1).toString().padStart(2,"0")}/${this.timestamp.getUTCDate().toString().padStart(2,"0")}/${this.timestamp.getFullYear()}`;
+    }
 }
 
-class EmailNotification {
-
+class EmailNotification extends Notification{
+    constructor(recipient, message, subject) {
+        super(recipient, message);
+        this.subject = subject;
+    }
+    send() {
+        return `Sending email to ${this.recipient} with subject '${this.subject}': ${this.message}`;
+    }
 }
 
-class PushNotification {
+class PushNotification extends Notification {
+    constructor(recipient, message, appName, badge) {
+        super(recipient, message);
+        this.appName = appName;
+        this.badge = badge;
+    }
 
+    send() {
+        return `Sending push from ${this.appName} to ${this.recipient}: ${this.message} (Badge: ${this.badge})`;
+    }
 }
 
 const test = () => {
-
 }
 
 module.exports = { Notification, EmailNotification, PushNotification };

@@ -15,12 +15,12 @@ For example, a `Notification` and an `EmailNotification` have an inheritance rel
 
 ### Response 1
 
-1. Your response...
-2. Your response...
-3. Your response...
-4. Your response...
-5. Your response...
-6. Your response...
+1. This is a **composition** because a house would have many room classes.
+2. This is **inheritance** because a bicycle is a vehicle.
+3. **Composition** because a school has many teachers.
+4. **Inheritance** because a penguin is a type of bird.
+5. `Order` and `OrderItem` have a **composition** relationship because an order can have many order items.
+6. This would be **inheritance** because a checking account is a type of a bank account.
 
 ---
 
@@ -34,9 +34,9 @@ b) In the `Library` class from Problem 2, the `books` and `checkedOut` arrays ar
 
 ### Response 2
 
-a) Your response...
+a) Making a property private would be a implementation of **data hiding**, this allows our users to be unable to view or use or change properties in an unpredictable way. A good way to think is how would this affect the program or how could it be exploited if a malicious user tried to change this property.
 
-b) Your response...
+b) Making `books` and `checkedOut` private makes sense because otherwise users can manipulate it and show a book that doesn't exist or manipulate book availability for example. There many other things that can go wrong, and making those properties private is a good way to prevent all the predictable and unpredictable behaviors. 
 
 ---
 
@@ -80,12 +80,47 @@ c) Explain why the `withdraw` method in the original code has a logic flaw, and 
 
 ### Response 3
 
-a) Your response...
+a) All three properties should be made private. `Balance` is the most important **property** to protect. If it is public, anyone can change the `balance` to any value The `transactions` is important for records and should be **immutable** from outside the **class**. If its public, it can be erased, modified, or corrupted, destroying the record of all account activity. The `ownerName` might be less important than the others, but the owner name should also be private to prevent changes to account ownership.
 
 b) Your rewritten class...
 
 ```js
-// Write your fixed BankAccount class here
+class BankAccount {
+  #ownerName;
+  #balance;
+  #transactions;
+
+  constructor(ownerName, initialBalance) {
+    this.#ownerName = ownerName;
+    this.#balance = initialBalance;
+    this.#transactions = [];
+  }
+
+  deposit(amount) {
+    this.#balance += amount;
+    this.#transactions.push({ type: 'deposit', amount});
+  }
+
+  withdraw(amount) {
+    if (amount > this.#balance) {
+      return `Insufficient Funds`;
+    }
+    this.#balance -= amount;
+    this.#transactions.push({ type: 'withdrawal', amount});
+  }
+
+  get Balance() {
+    return this.#balance;
+  }
+
+  get OwnerName() {
+    return this.#ownerName;
+  }
+
+  get Transactions() {
+    return [...this.#transactions];
+  }
+}
 ```
 
-c) Your response...
+c) The `withdraw` method does not check if there is enough money to withdraw. This would allow people to withdraw as much as they wanted and give them negative balances. So I added a **guard clause** to check if the withdrawal would give us a negative balance which would return a error of true, otherwise the withdrawal would go through.
